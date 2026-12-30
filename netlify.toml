@@ -1,0 +1,17 @@
+[build]
+  command = "node tools/web.cjs KOTA-Web"
+  publish = "KOTA-Web"
+
+[build.environment]
+  NODE_VERSION = "26"
+
+# The web build names these files by content. Keep the entry page revalidatable.
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/audio/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
