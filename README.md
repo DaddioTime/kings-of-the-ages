@@ -2,17 +2,17 @@
 
 **A free medieval real-time strategy game for desktop browsers.** Start with three villagers, a scout and a handful of sheep. Build a town, choose how to advance through five ages and decide when to open the gates.
 
-**[Download the game](../../releases/download/v1.1/Kings-of-the-Ages-v1.1.zip)** · [Gameplay trailer · 60 seconds, MP4](../../releases/download/v1.1/Kings-of-the-Ages-Trailer.mp4) · [All v1.1 downloads](../../releases/tag/v1.1)
+**[Play in Browser](https://kota.mindhatch.io/)** · **[Download](https://github.com/DaddioTime/kings-of-the-ages/releases/download/v1.1/Kings-of-the-Ages-v1.1.zip)** · **[Watch Trailer](https://github.com/DaddioTime/kings-of-the-ages/releases/download/v1.1/Kings-of-the-Ages-Trailer.mp4)**
 
-[![The title screen of Kings of the Ages with a river flowing under a stone bridge and the main menu on the right](docs/title.png)](../../releases/download/v1.1/Kings-of-the-Ages-Trailer.mp4)
+[![The title screen of Kings of the Ages with a river flowing under a stone bridge and the main menu on the right](docs/title.png)](https://kota.mindhatch.io/)
 
 ## Start a match
 
-Unzip the download and open **Kings-of-the-Ages.html**. You can also download [just the offline HTML file](../../releases/download/v1.1/Kings-of-the-Ages-v1.1.html). Single-player works without an account or an internet connection.
+Play a single-player match in your desktop browser without an account. To play offline, unzip the download and open **Kings-of-the-Ages.html**. You can also get the [standalone HTML file](../../releases/download/v1.1/Kings-of-the-Ages-v1.1.html) or browse [all v1.1 downloads](../../releases/tag/v1.1).
 
 - **Learn to play** walks you through your first village. Select a villager, right-click a tree to gather wood and build a house when you need more room.
 - **New Match** lets you choose from eight landscapes and eleven civilizations, with up to eight realms. Cross rivers on bridges, ferry troops between islands or fight for the openings in a mountain pass.
-- **Multiplayer** lets two players command one kingdom. One can run the economy while the other defends the gate. Each player has their own view, selection and language.
+- **Multiplayer** lets two players command one kingdom in a [self-hosted room](#host-a-shared-realm). One can run the economy while the other defends the gate. Each player has their own view, selection and language.
 
 Choose **English, Deutsch, Français, Italiano or Español** for both text and voices. You can switch during a match in **Settings → Sound & language**.
 
