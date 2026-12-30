@@ -311,8 +311,9 @@
         content=K.web?.hasRoom?'<p>'+K.t('Euer privater Spielraum öffnet sich in einem neuen Tab. Die laufende Einzelpartie bleibt hier.')+'</p>'+
           '<div class="row"><a class="btn primary" href="raum/" target="_blank" rel="noopener noreferrer">'+K.t('Spielraum öffnen')+'</a></div>'+row(back):
           '<p>'+K.t('Öffne eine Einladung direkt im Browser oder füge sie hier ein. Deine laufende Partie bleibt in diesem Tab.')+'</p>'+K.joinForm()+sep+
-          ('<h3>'+K.t('Freunde einladen')+'</h3><p>'+K.t('Öffne im Spielpaket')+' <strong>KOTA-LAN.command</strong>'+K.t('. Im Spielraum klickst du auf')+' <strong>'+K.t('Einladung kopieren')+'</strong>'+K.t('. Über diesen Link erhalten deine Freunde automatisch einen freien Platz.')+'</p>')+
-          '<p class="tiny">'+K.t('Am Mac brauchst du als Gastgeber Node.js ab Version 20. Lass das Terminal während der Partie offen. Für ein Spiel über mehrere Netze kannst du einen privaten HTTPS-Spielraum nutzen.')+'</p>'+row(back)
+          '<h3>'+K.t('Freunde einladen')+'</h3><p>'+K.t('Öffne ein Terminal im entpackten Spielordner und starte')+' <code>node tools/room.cjs --lan</code>. '+
+          K.t('Auf dem Mac öffnest du alternativ')+' <strong>KOTA-LAN.command</strong>'+K.t('. Im Spielraum klickst du auf')+' <strong>'+K.t('Einladung kopieren')+'</strong>'+K.t('. Über diesen Link erhalten deine Freunde automatisch einen freien Platz.')+'</p>'+
+          '<p class="tiny">'+K.t('Nur der Gastgeber benötigt Node.js ab Version 22. Lass das Terminal während der Partie offen. Für ein Spiel über mehrere Netze kannst du einen privaten HTTPS-Spielraum nutzen.')+'</p>'+row(back)
       }else if(page==='new'){
         this.options??={...g.settings,seed:g.seed,procedural:true,expanse:true,living:true,dynasty:true,pace:app.speed}
         content=K.freeMatch(this)
