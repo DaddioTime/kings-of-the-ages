@@ -1,0 +1,122 @@
+/* Command and research details */
+
+/* The order inspector stays in place when a price, timer or status changes. */
+@media(min-height:531px) and (min-width:761px){
+  #game:has(#actions.orderPanel){--deck:calc(clamp(162px,calc(10vw + 51px),189px) + max(0px, (var(--reading,1) - 1) * 88px))}
+  #selection:has(.orderPanel){gap:clamp(10px,.92vw,20px);padding:clamp(10px,.92vw,17px) clamp(14px,1.3vw,25px)}
+  #actions.orderPanel{flex-basis:77%;width:77%}
+  #selection:has(.orderPanel) #info{gap:clamp(7px,.8vw,19px)}
+  #selection:has(.orderPanel) .portrait{width:clamp(58px,5.1vw,96px);height:auto}
+}
+@media(min-height:531px) and (min-width:761px) and (max-width:1220px){
+  #actions.orderPanel{flex-basis:80%;width:80%}
+  #selection:has(.orderPanel) .portrait{display:none}
+}
+.orderPanel .orderInspector{
+  flex-basis:43%;gap:2px;line-height:1.13;
+  padding:clamp(4px,3.8cqh,8px) clamp(6px,1.38cqw,13px);
+  overflow:auto;scrollbar-width:thin;scrollbar-color:#b99655 #152539;
+  font-size:calc(clamp(12px,min(2.18cqw,9.8cqh),16px) * var(--reading,1))
+}
+.orderInspector>*{flex-shrink:0}
+.orderPanel .orderTitle{
+  white-space:normal;overflow-wrap:anywhere;text-wrap:balance;hyphens:auto;
+  font-size:1.18em;line-height:1.1
+}
+.orderPanel .orderNote{
+  color:#c3e5fa;display:block;overflow-wrap:anywhere;-webkit-line-clamp:unset;
+  flex-shrink:1;min-height:1.15em;overflow:auto;scrollbar-width:thin
+}
+.orderPanel .orderState{color:#f3dca9;overflow-wrap:anywhere}
+.orderPanel .orderState.missing{color:#ffbb94;font-size:.96em}
+@container orders (min-width:486px) and (max-width:790px){
+  .orderPanel .orderInspector:has(.orderState){font-size:calc(12.3px * var(--reading,1))}
+}
+.orderPanel .orderState.success{color:#a0edbd}
+.orderPanel .orderValues small{font-size:.92em}
+.orderPanel .orderValues b{font-size:1.14em}
+.orderPanel .orderValues>span[title] small{max-width:13cqw}
+.orderPanel .orderValues:has(>span:nth-child(4))>span[title] small{max-width:none}
+.orderPanel .orderBill{gap:clamp(4px,1.2cqw,12px);flex-wrap:wrap}
+.orderPanel .orderBill span.orderTime{margin-left:auto;color:#bfd3e0;font-size:.94em;white-space:nowrap}
+.orderPanel .orderBill .orderTime [data-icon]{display:inline-flex;width:1em;height:1em}
+.orderPanel .orderBill img{height:1.32em}
+@container orders (min-width:681px){
+  .orderPanel .panelTabs button{flex:1 1 auto;white-space:nowrap;font-size:clamp(12px,1.78cqw,16px)}
+}
+@container orders (max-width:795px){
+  .orderPanel .orderBill>span>span:not([data-icon]){display:none}
+  .orderPanel .orderInspector{flex-basis:43%;padding:4px 7px}
+}
+@container orders (max-width:485px){
+  .orderPanel .orderInspector{flex-basis:45%;font-size:calc(11.5px * var(--reading,1));padding:3px 5px}
+  .orderPanel .orderValues small{font-size:.84em}
+  .orderPanel .orderValues b{font-size:1.06em}
+}
+@container orders (max-width:380px){
+  .orderPanel .orderInspector{flex-basis:max(47%,164px);padding-inline:4px}
+  .orderPanel .orderValues small{font-size:.81em}
+}
+.forgeRows{display:flex;flex-direction:column;gap:clamp(3px,2.7cqh,6px);min-height:0;height:100%}
+.forgePair{
+  display:grid;grid-template-columns:clamp(66px,11cqw,132px) repeat(2,minmax(0,1fr));
+  gap:clamp(3px,.65cqw,8px);align-items:stretch;flex:1;min-height:0
+}
+.troopName{
+  align-self:center;text-align:left;line-height:1.03;
+  font:600 clamp(11.5px,2.04cqw,17px)/1.03 var(--sans);color:#f9dda2
+}
+#actions.orderPanel .forgePair .panelSlot .action{display:flex;flex-direction:row;justify-content:flex-start;gap:2px}
+#actions.orderPanel .forgePair .panelSlot .action .tile{width:min(22cqw,85cqh);height:100%;flex:none}
+#actions.orderPanel.forge .forgePair .panelSlot .action label{
+  display:flex;position:static;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
+  font-size:clamp(11px,10.8cqw,16px);line-height:1.04;padding-right:5px;overflow:visible;min-width:0
+}
+#actions.orderPanel.forge .forgePair .panelSlot .action label .deckName{
+  display:block;white-space:normal;hyphens:auto;overflow-wrap:normal;line-height:1.03
+}
+#actions.orderPanel.forge .forgePair .panelSlot .action:not(:has(.ranks)) label{font-size:clamp(10.5px,min(10.8cqw,38cqh),14px)}
+#actions.orderPanel.forge .forgePair .panelSlot .action:not(:has(.ranks)) label .deckName{line-height:1.16}
+#actions.orderPanel.forge .forgePair .panelSlot .deckHint{display:none}
+#actions.orderPanel .forgePair .action .key{display:block;position:absolute;right:2px;top:2px;font-size:clamp(9px,9.4cqw,13px)}
+#actions.orderPanel .forgePair .ranks{width:min(48cqw,57px);height:2px}
+#actions.orderPanel.forge .forgePair .deckTime{font-size:10px}
+@container slot (max-width:118px){
+  #actions.orderPanel.forge .forgePair .panelSlot .action:not(:has(.ranks)) label{font-size:10.5px;padding:0}
+}
+@container slot (max-width:94px){
+  #actions.orderPanel.forge .forgePair .panelSlot .action:not(:has(.ranks)){justify-content:center}
+  #actions.orderPanel.forge .forgePair .panelSlot .action:not(:has(.ranks)) .tile{width:min(65cqw,97cqh)}
+  #actions.orderPanel.forge .forgePair .panelSlot .action:not(:has(.ranks)) label{display:none}
+}
+@container slot (max-width:78px) or (max-height:24px){
+  #actions.orderPanel.forge .forgePair .panelSlot .action{justify-content:center}
+  #actions.orderPanel.forge .forgePair .panelSlot .action label .deckName{display:none}
+  #actions.orderPanel.forge .forgePair .panelSlot .action label{position:absolute;bottom:1px;padding:0}
+  #actions.orderPanel.forge .forgePair .panelSlot .action .tile{width:min(63cqw,88cqh)}
+}
+@container orders (max-width:416px){.forgePair{grid-template-columns:repeat(2,minmax(0,1fr))}.forgePair .troopName{display:none}}
+@media(max-height:530px) and (max-width:915px){
+  #game:has(#actions.orderPanel){--deck:clamp(143px,42dvh,156px)}
+}
+@media(max-width:860px) and (min-height:531px){
+  #game:has(#actions.orderPanel){--deck:193px}
+}
+@media(max-width:511px) and (min-height:531px){
+  #game:has(#actions.orderPanel){--deck:clamp(239px,37dvh,276px)}
+  #actions.orderPanel:has(.mainOrders:not(:empty)){grid-template-rows:minmax(0,1fr) 102px}
+  #actions.orderPanel .mainOrders:not(:empty)+.orderInspector{display:flex;flex-direction:column;align-items:stretch;gap:1px}
+  .forgePair{grid-template-columns:69px repeat(2,minmax(0,1fr))}
+  .forgePair .troopName{display:block}
+}
+
+@media(min-width:1221px) and (max-width:1450px){
+  #selection:has(.orderPanel) .portrait{width:48px}
+  #selection:has(.orderPanel) #info{gap:6px}
+  #selection:has(.orderPanel) .details .health{font-size:11px;line-height:18px;white-space:nowrap}
+}
+@container slot (min-width:79px) and (max-width:111px) and (min-height:25px){
+  #actions.orderPanel.forge .forgePair .panelSlot .action:not(:has(.ranks)) .tile:not(:has(.lock)){display:none}
+  #actions.orderPanel.forge .forgePair .panelSlot .action:not(:has(.ranks,.lock)) label{display:flex;padding-right:5px}
+  #actions.orderPanel.forge .forgePair .panelSlot .action:not(:has(.ranks)) label .deckName{overflow-wrap:anywhere}
+}

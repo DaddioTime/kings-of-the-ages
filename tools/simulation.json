@@ -1,0 +1,10 @@
+[
+  "rules", "grid", "world", "heartland", "navigation", "vision", "game",
+  "economy", "realms", "harvest", "tactics", "objectives", "naval",
+  "spatial", "archives", "timeline", "scenarios", "campaign", "orders",
+  "opponent", "valley", "countryside", "pilgrimage", "relief", "governors",
+  "dynasty", "atlas", "counsel", "houses", "markets", "commands",
+  "colleges", "ports", "contests", "saga", "territory", "planning",
+  "comparison", "tradebook", "frontier", "townships", "outlands", "heritage",
+  "fortifications", "operations", "battle", "passage", "muster", "strategy", "ramparts", "siege", "fleets", "alliance", "anthology", "settlement"
+]

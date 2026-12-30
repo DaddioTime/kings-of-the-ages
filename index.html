@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="application-name" content="Kings of the Ages">
+  <meta name="theme-color" content="#14202d">
+  <meta name="description" content="Kings of the Ages – mittelalterliche Echtzeitstrategie mit Handel, Bündnissen und bis zu acht Reichen.">
+  <title>Kings of the Ages · Reiche und Bündnisse</title>
+  <link rel="icon" sizes="16x16" type="image/png" href="assets/favicon-16.png">
+  <link rel="icon" sizes="32x32" type="image/png" href="assets/favicon-32.png">
+  <link rel="icon" sizes="any" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="src/game.css">
+  <link rel="stylesheet" href="src/menus.css">
+  <link rel="stylesheet" href="src/setup.css">
+  <link rel="stylesheet" href="src/orders.css">
+</head>
+<body>
+  <main id="game">
+    <canvas id="world" aria-label="Spielfeld für Kings of the Ages. Siedler oder Truppen auswählen und mit Rechtsklick befehligen. Das Fragezeichen öffnet die Hilfe." tabindex="0"></canvas>
+    <div id="vignette"></div>
+    <div id="pilgrimArrow" hidden>
+      <button><i aria-hidden="true">➤</i><span></span></button>
+      <button data-do="clearRelic" aria-label="Reliquienkompass ausblenden">×</button>
+    </div>
+    <header id="top" class="metal">
+      <button type="button" id="brand" data-do="home" data-tip="home" title="Kings of the Ages" aria-label="Zum Dorfzentrum">
+        <img alt="" data-img="crest"><span>KOTA</span>
+      </button>
+      <div id="stocks" aria-label="Vorräte"></div>
+      <div id="timing">
+        <button id="clock" data-do="speed" data-tip="speed" aria-label="Spieltempo ändern">
+          <span data-icon="time"></span><span id="time">00:00</span><span id="rate"></span>
+        </button>
+        <button id="pause" class="engraved" data-do="pause" data-tip="pause" aria-label="Pause"><span data-icon="pause"></span></button>
+        <button id="audio" class="engraved" data-do="sound" data-tip="sound" aria-label="Ton umschalten"><span data-icon="sound"></span></button>
+        <button id="help" class="engraved" data-do="help" data-tip="help" aria-label="Hilfe"><span data-icon="help"></span></button>
+        <button id="settings" class="engraved" data-do="menu" data-tip="menu" aria-label="Spielmenü"><span data-icon="settings"></span></button>
+      </div>
+      <button id="epoch" data-do="eras" data-tip="eras" aria-label="Zeitalter und Fortschritt">
+        <svg class="plate" viewBox="0 0 306 57" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b182b"/><stop offset=".39" stop-color="#243f62"/><stop offset="1" stop-color="#10233b"/></linearGradient>
+            <linearGradient id="gilt"><stop stop-color="#855329"/><stop offset=".15" stop-color="#fdda8d"/><stop offset=".36" stop-color="#ad7739"/><stop offset=".5" stop-color="#ffebbe"/><stop offset=".64" stop-color="#ad7739"/><stop offset=".85" stop-color="#fdda8d"/><stop offset="1" stop-color="#855329"/></linearGradient>
+          </defs>
+          <path fill="#100e0b" stroke="#17110a" stroke-width="3" d="M2 1h302l-13 10-12 30-12 9H170l-17 5-17-5H39l-12-9-12-30Z"/>
+          <path fill="url(#blue)" stroke="url(#gilt)" stroke-width="2.5" d="M2 0h302l-13 10-12 30-12 9H170l-17 5-17-5H39l-12-9-12-30Z"/>
+          <path fill="none" stroke="#be9455" stroke-opacity=".8" stroke-width=".85" d="M16 4h274l-4 5-11 28-10 8H168l-15 4-15-4H41l-10-8L20 9Z"/>
+          <path fill="url(#gilt)" d="M29 13l2.8 6.2L35 22l-3.2 2.8L29 31l-2.7-6.2-3.3-2.8 3.3-2.8zM277 13l2.8 6.2 3.2 2.8-3.2 2.8L277 31l-2.7-6.2-3.3-2.8 3.3-2.8z"/>
+        </svg>
+        <span id="numeral"><b>I</b></span><span id="ageName"></span>
+        <span data-icon="advance"></span>
+      </button>
+    </header>
+    <button id="goal" data-do="target" data-tip="target">
+      <img data-img="swords" alt=""><span id="goalText"></span><span data-icon="next"></span>
+    </button>
+    <button id="council" data-do="council" data-tip="council" aria-label="Kronrat und Lieferungen">
+      <img data-img="treaty" alt=""><span><strong>Kronrat</strong><i><b id="renown"></b></i></span><em id="parcels">0</em>
+    </button>
+    <div id="goalSet">
+      <button id="objective" data-do="objective" hidden><img alt="" data-img="relic"><span></span></button>
+      <button id="matchRules" data-do="matchRules" aria-label="Spielregeln" aria-haspopup="dialog"><span data-icon="book"></span></button>
+    </div>
+    <button id="idle" data-do="idle" data-tip="idle" aria-label="Untätige Siedler" hidden><img data-img="villager0" alt=""><b>Ohne Auftrag</b><span id="idleCount">3</span><kbd>.</kbd></button>
+    <section id="raidClock" hidden aria-label="Gemeinsamer Angriff">
+      <button data-do="planFocus" aria-label="Angriffsziel zeigen"><img data-img="swords" alt=""><span></span><b></b></button>
+      <button data-do="planJoin">Mitziehen</button><button data-do="planLeave">Absagen</button>
+      <button data-do="planTiming" hidden></button><button data-do="planVia" hidden></button>
+    </section>
+    <section id="globalQueue" aria-label="Alle Aufträge" hidden></section>
+    <div id="bulletins">
+      <section id="battleAlert" aria-label="Angriffe" hidden>
+        <button type="button" data-battle-focus>
+          <img data-img="swords" alt="">
+          <span><strong aria-live="polite"></strong><small></small></span>
+          <i data-icon="target" aria-hidden="true"></i>
+        </button>
+        <button type="button" data-battle-next aria-label="Nächsten Angriff anzeigen" hidden></button>
+        <button type="button" data-battle-close aria-label="Meldung schliessen" data-icon="cross"></button>
+      </section>
+      <section id="wallWatch" hidden></section>
+      <div id="notices" role="status" aria-live="polite"></div>
+    </div>
+    <div id="mode" hidden></div>
+    <div id="bottom">
+      <section id="overview">
+        <div id="fieldTools">
+          <button id="planItem" type="button" data-do="advice" data-tip="advice" aria-label="Stadtplanung und Wirtschaftsberatung" hidden><img alt="" data-img="hammer"></button>
+          <button type="button" data-do="relicBook" data-tip="relicBook" id="bookItem"><img alt="" data-img="shrine"><strong id="relicLabel"></strong><span id="relicCount"></span></button>
+          <button type="button" data-do="relicGuide" data-tip="relicGuide" id="findItem" aria-label="Zur nächsten Reliquie"><span id="fieldHot">F6</span><span data-icon="next"></span></button>
+          <button type="button" data-do="ledger" data-tip="ledger" id="ledgerItem" aria-label="Wirtschaft und Verlauf"><svg width="20" height="19" viewBox="0 0 20 19" aria-hidden="true"><path stroke="currentColor" stroke-width="3.6" d="M4 17V9m6 8V2m6 15V6"/></svg></button>
+        </div>
+        <span id="daylight" hidden></span>
+        <div id="mapFrame" class="panel"><i></i>
+          <canvas id="mini" width="544" height="320" aria-label="Übersichtskarte. Klicken oder ziehen, um die Ansicht zu verschieben."></canvas>
+          <button type="button" id="worldMap" data-do="worldMap" data-tip="worldMap" aria-label="Grosse Karte und Filter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6M7 12h10m-5-5v10" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        </div>
+        <div id="zoom" class="metal">
+          <button data-do="zoomIn" aria-label="Heranzoomen" data-tip="zoomIn"><span data-icon="plus"></span></button>
+          <button data-do="zoomOut" aria-label="Herauszoomen" data-tip="zoomOut"><span data-icon="minus"></span></button>
+          <button data-do="reset" aria-label="Startansicht" data-tip="reset"><span data-icon="locate"></span></button>
+        </div>
+      </section>
+      <section id="film" class="panel" aria-label="Wiederholung" hidden></section>
+      <section id="selection" class="panel" aria-label="Auswahl und Befehle">
+        <i></i>
+        <div id="queue" hidden></div>
+        <div id="orderStatus" role="status" hidden></div>
+        <div id="info"></div>
+        <div class="divider"></div>
+        <div id="actions"></div>
+      </section>
+      <section id="groups" class="panel" aria-label="Schnellauswahl">
+        <i></i>
+        <button data-do="workers" data-tip="workers">
+          <span class="groupImage worker"><img data-img="villager0" alt=""></span>
+          <span class="groupName">Siedler</span><strong id="workersCount">3</strong>
+        </button>
+        <button data-do="army" data-tip="army">
+          <span class="groupImage"><img data-img="helm" alt=""></span>
+          <span class="groupName">Heer</span><strong id="armyCount">1</strong>
+        </button>
+      </section>
+    </div>
+    <div id="tooltip" role="tooltip" hidden></div>
+    <div id="backdrop" hidden>
+      <div id="valley" aria-hidden="true" hidden>
+        <div class="scenery">
+          <video muted loop playsinline disablepictureinpicture preload="none"></video>
+          <div class="reflections"></div>
+          <div class="skyline"></div>
+          <div class="orchard"></div>
+        </div>
+      </div>
+      <section id="dialog" class="panel" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1"></section>
+    </div>
+    <div id="loader" role="status"><span class="loadingMark">K</span><div>Kings of the Ages</div><small>…</small></div>
+  </main>
+  <noscript>Zum Spielen muss JavaScript im Browser aktiviert sein. Enable JavaScript in your browser to play.</noscript>
+  <script src="src/rules.js"></script>
+  <script src="src/grid.js"></script>
+  <script src="src/world.js"></script>
+  <script src="src/heartland.js"></script>
+  <script src="src/navigation.js"></script>
+  <script src="src/vision.js"></script>
+  <script src="src/game.js"></script>
+  <script src="src/economy.js"></script>
+  <script src="src/realms.js"></script>
+  <script src="src/harvest.js"></script>
+  <script src="src/tactics.js"></script>
+  <script src="src/objectives.js"></script>
+  <script src="src/naval.js"></script>
+  <script src="src/spatial.js"></script>
+  <script src="src/archives.js"></script>
+  <script src="src/timeline.js"></script>
+  <script src="src/scenarios.js"></script>
+  <script src="src/campaign.js"></script>
+  <script src="src/orders.js"></script>
+  <script src="src/opponent.js"></script>
+  <script src="src/valley.js"></script>
+  <script src="src/countryside.js"></script>
+  <script src="src/pilgrimage.js"></script>
+  <script src="src/relief.js"></script>
+  <script src="src/governors.js"></script>
+  <script src="src/dynasty.js"></script>
+  <script src="src/atlas.js"></script>
+  <script src="src/counsel.js"></script>
+  <script src="src/houses.js"></script>
+  <script src="src/markets.js"></script>
+  <script src="src/commands.js"></script>
+  <script src="src/colleges.js"></script>
+  <script src="src/ports.js"></script>
+  <script src="src/contests.js"></script>
+  <script src="src/saga.js"></script>
+  <script src="src/territory.js"></script>
+  <script src="src/planning.js"></script>
+  <script src="src/comparison.js"></script>
+  <script src="src/tradebook.js"></script>
+  <script src="src/frontier.js"></script>
+  <script src="src/townships.js"></script>
+  <script src="src/outlands.js"></script>
+  <script src="src/heritage.js"></script>
+  <script src="src/fortifications.js"></script>
+  <script src="src/operations.js"></script>
+  <script src="src/battle.js"></script>
+  <script src="src/passage.js"></script>
+  <script src="src/muster.js"></script>
+  <script src="src/strategy.js"></script>
+  <script src="src/ramparts.js"></script>
+  <script src="src/siege.js"></script>
+  <script src="src/fleets.js"></script>
+  <script src="src/alliance.js"></script>
+  <script src="src/anthology.js"></script>
+  <script src="src/settlement.js"></script>
+  <script src="src/english.js"></script>
+  <script src="src/french.js"></script>
+  <script src="src/italian.js"></script>
+  <script src="src/spanish.js"></script>
+  <script src="src/language.js"></script>
+  <script src="src/art.js"></script>
+  <script src="src/armoury-art.js"></script>
+  <script src="src/atlas-art.js"></script>
+  <script src="src/season-art.js"></script>
+  <script src="src/era-art.js"></script>
+  <script src="src/reiche-art.js"></script>
+  <script src="src/landscape.js"></script>
+  <script src="src/masonry.js"></script>
+  <script src="src/gatehouse.js"></script>
+  <script src="src/motion.js"></script>
+  <script src="src/view.js"></script>
+  <script src="src/actors.js"></script>
+  <script src="src/pennants.js"></script>
+  <script src="src/village.js"></script>
+  <script src="src/worksites.js"></script>
+  <script src="src/facades.js"></script>
+  <script src="src/seasons.js"></script>
+  <script src="src/woodland.js"></script>
+  <script src="src/quality.js"></script>
+  <script src="src/backdrop.js"></script>
+  <script src="src/materials.js"></script>
+  <script src="src/neighbours.js"></script>
+  <script src="src/waterlight.js"></script>
+  <script src="src/voices.js"></script>
+  <script src="src/dialects.js"></script>
+  <script src="src/voices-en.js"></script>
+  <script src="src/voices-fr.js"></script>
+  <script src="src/voices-it.js"></script>
+  <script src="src/voices-es.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/soundscape.js"></script>
+  <script src="src/partitur.js"></script>
+  <script src="src/music.js"></script>
+  <script src="src/speech.js"></script>
+  <script src="src/victory.js"></script>
+  <script src="src/battle-alerts.js"></script>
+  <script src="src/hud.js"></script>
+  <script src="src/command-post.js"></script>
+  <script src="src/watch-ui.js"></script>
+  <script src="src/flight-ui.js"></script>
+  <script src="src/command-deck.js"></script>
+  <script src="src/order-panel.js"></script>
+  <script src="src/guide.js"></script>
+  <script src="src/world-map.js"></script>
+  <script src="src/bearings.js"></script>
+  <script src="src/ledger.js"></script>
+  <script src="src/steward.js"></script>
+  <script src="src/map-preview.js"></script>
+  <script src="src/dawn-media.js"></script>
+  <script src="src/dawn.js"></script>
+  <script src="src/setup.js"></script>
+  <script src="src/shortcuts.js"></script>
+  <script src="src/techtree.js"></script>
+  <script src="src/slots.js"></script>
+  <script src="src/files.js"></script>
+  <script src="src/templates.js"></script>
+  <script src="src/playback.js"></script>
+  <script src="src/editor.js"></script>
+  <script src="src/anthology-ui.js"></script>
+  <script src="src/carto.js"></script>
+  <script src="src/chronicle.js"></script>
+  <script src="src/gallery.js"></script>
+  <script src="src/menus.js"></script>
+  <script src="src/settings.js"></script>
+  <script src="src/dialogs.js"></script>
+  <script src="src/raid-ui.js"></script>
+  <script src="src/room.js"></script>
+  <script src="src/social.js"></script>
+  <script src="src/war-table.js"></script>
+  <script src="src/team-signals.js"></script>
+  <script src="src/controls.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+{
+  "format": "kronenfurt.campaign",
+  "ruleset": "Kronenfurt 10.1",
+  "name": "Die drei Zeichen",
+  "chapters": [
+    {
+      "plan": {
+        "format": "kronenfurt.scenario",
+        "ruleset": "Kronenfurt 10.1",
+        "shores": true,
+        "name": "Das Banner am Steinpass",
+        "map": "pass",
+        "mode": "duel",
+        "size": "small",
+        "seed": 44070,
+        "difficulty": "easy",
+        "stocks": "rich",
+        "startAge": 3,
+        "fog": false,
+        "goal": "capture",
+        "flag": {
+          "x": 1800,
+          "y": 1065
+        },
+        "homes": [
+          {
+            "x": 700,
+            "y": 1152.6
+          },
+          {
+            "x": 2884,
+            "y": 959.4
+          }
+        ],
+        "placed": [
+          {
+            "x": 1931,
+            "y": 1206,
+            "team": 0,
+            "kind": "building",
+            "type": "outpost"
+          },
+          {
+            "x": 795,
+            "y": 1255,
+            "team": 0,
+            "kind": "building",
+            "type": "house"
+          },
+          {
+            "x": 804,
+            "y": 1028,
+            "team": 0,
+            "kind": "building",
+            "type": "workshop"
+          },
+          {
+            "x": 521,
+            "y": 1120,
+            "team": 0,
+            "kind": "unit",
+            "type": "onager"
+          },
+          {
+            "x": 869,
+            "y": 1092,
+            "team": 0,
+            "kind": "unit",
+            "type": "scorpion"
+          }
+        ],
+        "cleared": [],
+        "paint": [],
+        "events": [
+          {
+            "x": 532,
+            "y": 1122,
+            "when": "time",
+            "what": "unit",
+            "value": 1,
+            "amount": 5,
+            "team": 0,
+            "text": "Die Wache ist da. Bringe sie zum Banner und halte die Geschütze hinter der Linie.",
+            "unit": "guard",
+            "building": "mill",
+            "resource": "wood"
+          },
+          {
+            "x": 2980,
+            "y": 1063,
+            "when": "time",
+            "what": "unit",
+            "value": 15,
+            "amount": 3,
+            "team": 1,
+            "text": "",
+            "unit": "archer",
+            "building": "mill",
+            "resource": "wood"
+          },
+          {
+            "x": 1800,
+            "y": 1065,
+            "when": "area",
+            "what": "stock",
+            "value": 135,
+            "amount": 300,
+            "team": 0,
+            "text": "Die Passstrasse ist frei. Der Steintransport ist eingetroffen.",
+            "unit": "villager",
+            "building": "mill",
+            "resource": "stone"
+          }
+        ]
+      },
+      "seat": 0
+    },
+    {
+      "plan": {
+        "format": "kronenfurt.scenario",
+        "ruleset": "Kronenfurt 10.1",
+        "shores": true,
+        "name": "Die Rückkehr der Flotte",
+        "map": "archipelago",
+        "mode": "duel",
+        "size": "small",
+        "seed": 44070,
+        "difficulty": "easy",
+        "stocks": "rich",
+        "startAge": 4,
+        "fog": true,
+        "goal": "hall",
+        "flag": null,
+        "homes": [
+          {
+            "x": 896,
+            "y": 1056
+          },
+          {
+            "x": 2688,
+            "y": 1056
+          }
+        ],
+        "placed": [
+          {
+            "x": 2622,
+            "y": 1182,
+            "team": 1,
+            "kind": "building",
+            "type": "house"
+          },
+          {
+            "x": 2611,
+            "y": 929,
+            "team": 1,
+            "kind": "building",
+            "type": "university"
+          },
+          {
+            "x": 2467,
+            "y": 993,
+            "team": 1,
+            "kind": "building",
+            "type": "workshop"
+          },
+          {
+            "x": 2783,
+            "y": 1158,
+            "team": 1,
+            "kind": "unit",
+            "type": "bombard"
+          },
+          {
+            "x": 991,
+            "y": 1158,
+            "team": 0,
+            "kind": "building",
+            "type": "tower"
+          }
+        ],
+        "cleared": [],
+        "paint": [],
+        "events": [
+          {
+            "x": 2688,
+            "y": 1056,
+            "when": "time",
+            "what": "stock",
+            "value": 1,
+            "amount": 640,
+            "team": 1,
+            "text": "Bau einen Hafen und setze mit einer Fähre über. In der Universität findest du das Schwarzpulver.",
+            "unit": "villager",
+            "building": "mill",
+            "resource": "wood"
+          },
+          {
+            "x": 2780,
+            "y": 1155,
+            "when": "time",
+            "what": "unit",
+            "value": 12,
+            "amount": 4,
+            "team": 1,
+            "text": "Vier Ritter warten auf die Überfahrt. Nimm die Feldkanone mit.",
+            "unit": "knight",
+            "building": "mill",
+            "resource": "wood"
+          },
+          {
+            "x": 740,
+            "y": 1028,
+            "when": "area",
+            "what": "stock",
+            "value": 480,
+            "amount": 400,
+            "team": 1,
+            "text": "Die Landung ist gelungen. Mit dem Gold kannst du weitere Schiffe bauen.",
+            "unit": "villager",
+            "building": "mill",
+            "resource": "gold"
+          }
+        ]
+      },
+      "seat": 1
+    },
+    {
+      "plan": {
+        "format": "kronenfurt.scenario",
+        "ruleset": "Kronenfurt 10.1",
+        "shores": true,
+        "name": "Die Wacht an den Furten",
+        "map": "river",
+        "mode": "duel",
+        "size": "small",
+        "seed": 44070,
+        "difficulty": "normal",
+        "stocks": "rich",
+        "startAge": 4,
+        "fog": true,
+        "goal": "ruins",
+        "flag": null,
+        "homes": [
+          {
+            "x": 700,
+            "y": 1152.6
+          },
+          {
+            "x": 2884,
+            "y": 959.4
+          }
+        ],
+        "placed": [
+          {
+            "x": 795,
+            "y": 1255,
+            "team": 0,
+            "kind": "building",
+            "type": "house"
+          },
+          {
+            "x": 873,
+            "y": 1052,
+            "team": 0,
+            "kind": "building",
+            "type": "castle"
+          },
+          {
+            "x": 723,
+            "y": 978,
+            "team": 0,
+            "kind": "building",
+            "type": "stable"
+          },
+          {
+            "x": 2979,
+            "y": 1062,
+            "team": 1,
+            "kind": "building",
+            "type": "outpost"
+          }
+        ],
+        "cleared": [],
+        "paint": [],
+        "events": [
+          {
+            "x": 532,
+            "y": 1122,
+            "when": "time",
+            "what": "unit",
+            "value": 1,
+            "amount": 4,
+            "team": 0,
+            "text": "Verteile deine Späher. Ein Klick auf das Spielziel zeigt dir nacheinander alle drei Ruinen.",
+            "unit": "scout",
+            "building": "mill",
+            "resource": "wood"
+          },
+          {
+            "x": 700,
+            "y": 1152.6,
+            "when": "time",
+            "what": "task",
+            "value": 8,
+            "amount": 2,
+            "team": 0,
+            "text": "Zwei Vorposten sichern dir die Sicht an den Furten. Der Kronrat zahlt dafür 100 Gold.",
+            "unit": "villager",
+            "building": "outpost",
+            "resource": "wood"
+          },
+          {
+            "x": 532,
+            "y": 1122,
+            "when": "built",
+            "what": "unit",
+            "value": 2,
+            "amount": 5,
+            "team": 0,
+            "text": "Fünf Speerträger sind zur Verstärkung eingetroffen.",
+            "unit": "spear",
+            "building": "outpost",
+            "resource": "wood"
+          }
+        ]
+      },
+      "seat": 0
+    }
+  ]
+}

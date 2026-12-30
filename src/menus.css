@@ -1,0 +1,331 @@
+/* Start screen, game menu and local preferences */
+#dialog:is(.preferences,.royalMenu),.frontCard{
+  background:var(--grain) padding-box,radial-gradient(ellipse at 25% 2%,#304764,#1b2e44 43%,#0e1b2e 100%) padding-box,var(--brass) border-box;
+  box-shadow:0 0 0 2px #120f0e,inset 0 0 0 2px #141c24,inset 0 0 0 3px #89693e,inset 0 0 24px #06101bbd,0 12px 42px #01081499;
+  border-radius:9px
+}
+#dialog:is(.preferences,.royalMenu)>.menuCrest,.frontCard .titleSign>img{
+  filter:drop-shadow(0 4px 5px #070a11c2);margin-inline:auto
+}
+#dialog .btn,.menuStack,.prefTabs{min-width:0}
+.menuStack{display:flex;flex-direction:column;gap:9px;font-size:calc(17px * var(--reading,1))}
+.menuStack .btn{padding:8px 11px;line-height:1.14;min-height:44px;border-radius:5px;font-weight:660}
+.menuStack .primary{color:#ffecbe;font-size:1.08em}
+.menuPair,.settingPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menuPair>.btn{gap:8px;padding-inline:5px;font-size:.95em}
+.menuLink{display:grid;grid-template-columns:21px minmax(0,1fr) 16px;text-align:left}
+.menuLink [data-icon=next]{width:13px;height:13px}
+.menuStack .btn:hover,.menuStack .btn:focus-visible{background:linear-gradient(165deg,#3f6387,#274460)}
+.menuStack .btn.primary:hover,.menuStack .btn.primary:focus-visible{background:linear-gradient(165deg,#4878b7,#244b8b)}
+button.btn.quietBtn{border:1px solid transparent;background:transparent;box-shadow:none;color:#f4d392}
+button.btn.quietBtn:hover{background:#40557266}
+.btn.quietBtn[data-do=surrender],.menuEnd .btn{color:#efb1a2}
+.quietBtn:is([data-do=surrender],[data-do=endMenu]) [data-icon]{color:currentColor}
+#dialog :is(.btn,.prefTabs button,.menuBack,.close,.channel,.switch):focus-visible,
+#dialog :is(.preferences input,select,input[type=search],input[type=range],summary):focus-visible{
+  outline:2px solid #ffdb89;outline-offset:2px
+}
+#dialog .menuBack{display:grid;place-items:center;width:36px;height:36px;border-radius:4px}
+.menuBack:hover,.settingsFoot #settingReset:hover,.channel:hover,.switch:hover{background:#7094ad24}
+#dialog.royalMenu{width:min(96vw,414px);padding:38px 35px 16px;overflow:visible;max-height:none}
+#dialog.royalMenu h1{font-size:clamp(20px,4.1vw,26px);margin:0 0 12px}
+.royalMenu .menuCrest{position:absolute;inset:-38px 0 auto;width:66px;height:74px}
+#dialog .roomStatus{display:block;text-align:center;color:#d0d9e4;font-size:.85em}
+#dialog .roomStatus:empty{display:none}
+.menuDivider,.titleSign .edition{display:flex;align-items:center;justify-content:center;gap:14px;font:680 15px/1.2 var(--sans);color:#ffe3a8}
+.menuDivider::before,.menuDivider::after,.titleSign .edition::before,.titleSign .edition::after{
+  content:"";flex:1;background:linear-gradient(90deg,transparent,#d5a96d);height:1px
+}
+.menuDivider::after,.titleSign .edition::after{transform:rotate(180deg)}
+.menuState{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#ffdb91;font:680 15px/1.15 var(--sans)}
+.menuState [data-icon]{width:15px;height:15px;color:inherit}
+.menuState.running{color:#ace4bd}
+.menuMatch{text-align:center;font-size:15px;color:#d1dce9;margin:6px 0 15px;overflow-wrap:anywhere}
+.menuEnd{border-top:1px solid #d2ab6866;margin-top:15px;padding-top:6px}
+.menuEnd .btn{width:100%;padding:6px;min-height:36px;font-size:calc(16px * var(--reading,1))}
+#dialog #exitNote:empty{display:none}
+#clock:disabled,#pause:disabled{color:#f7d991;opacity:1;filter:none}
+#clock:disabled{border-color:transparent;background:transparent}
+#pause:disabled{border-color:#a08a5c;background:#152234;box-shadow:none}
+
+/* The menu sits on the right, keeping the river, sun and settlement in view. */
+#backdrop.atTitle{--dock:0px}
+#dialog.titleScene{
+  display:flex;align-items:center;justify-content:flex-end;width:100%;height:100dvh;
+  max-height:100%;padding:16px clamp(32px,9vw,190px) 16px 20px;overflow:visible;pointer-events:none
+}
+.titleScene .frontCard{
+  pointer-events:auto;width:min(444px,91vw);max-height:100%;overflow:auto;scrollbar-width:thin;
+  padding:clamp(16px,3.35dvh,34px) clamp(21px,2.9vw,40px);background-color:#0f2137
+}
+.titleSign{text-align:center;margin-bottom:clamp(12px,2.65dvh,26px)}
+#dialog .titleSign h1{font-size:clamp(21px,4.1vw,35px);letter-spacing:-.024em;line-height:1.18;margin:8px 0;color:#ffdf99}
+#dialog .titleSign h1 em{font:inherit;color:#edd29a;font-size:.66em;letter-spacing:-.035em}
+.titleSign .edition{font:700 13px/1.1 var(--sans);text-transform:uppercase;letter-spacing:.19em}
+.frontCard .titleSign img{height:clamp(70px,13.6dvh,134px);width:auto;max-width:120px}
+.frontCard .menuStack{gap:clamp(7px,1.35dvh,13px)}
+.frontCard .menuStack>.btn{min-height:clamp(41px,6.7dvh,56px);font-size:1.12em}
+.frontCard .menuPair .btn{font-size:.93em}
+.frontCard .btn small{display:block;font:560 .78em/1.2 var(--sans);color:#e0ebf4;margin-top:2px}
+.titleScene .vistaButtons{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom))}
+.titleScene .vistaButtons button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;min-height:40px;
+  padding:8px 11px;border:1px solid #d5ad72cf;border-radius:5px;
+  background:linear-gradient(150deg,#1e354ce0,#0a1523e8);color:#ffe1a8;
+  font:650 16px/1.1 var(--sans);box-shadow:inset 0 0 0 2px #0d172685,0 2px 8px #0d162973
+}
+.titleScene .vistaButtons button:is(:hover,:focus-visible){background:#304863;color:#fff5cb;border-color:#ffe6a9}
+.panorama .frontCard{visibility:hidden;pointer-events:none}
+.panorama .titleScene .vistaButtons{inset:auto max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) auto}
+#dialog .languages{display:block;margin:0;min-width:0}
+#dialog .languages .languageNote{display:block;text-align:center;color:#ffcf96}
+#dialog .frontCard .languages{border-top:1px solid #bda36e7a;margin-top:clamp(12px,2.3dvh,22px);padding-top:clamp(10px,1.9dvh,17px)}
+#dialog .languages label{display:flex;align-items:center;gap:9px}
+#dialog .languages label>span:not(.localeFlag){display:inline;position:static;clip-path:none;width:auto;height:auto}
+#dialog .languages label>span:not(.localeFlag){flex:1;color:#e0e7f1}
+#dialog .languages select{flex:0 1 45%;width:45%;min-width:108px}
+
+/* Tabbed settings retain the focused target as sound and display values change. */
+#dialog.preferences{
+  width:min(96vw,768px);height:min(94dvh,540px);max-height:96dvh;padding:20px 32px;
+  display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:visible;
+  font:600 calc(16px * var(--reading,1))/1.21 var(--sans);color:var(--cream)
+}
+#dialog.preferences:has([data-options="keys"]){height:min(94dvh,650px)}
+.settingsHead,.settingsFoot{display:flex;align-items:center;gap:10px;min-width:0}
+.settingsHead{padding-bottom:8px}
+#dialog .settingsHead h1{font-size:clamp(20px,3vw,25px);margin:0 auto 0 4px;text-align:left}
+#dialog .settingsHead .close{position:static;flex:none}
+.settingsHead .menuState{font-size:14px}
+.prefTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#07162bb0;border-block:1px solid #b08c5766}
+.prefTabs button{
+  display:flex;align-items:center;justify-content:center;min-width:0;gap:7px;padding:6px 3px;
+  min-height:47px;border-bottom:3px solid transparent;color:#ccd9e7;font-weight:660;font-size:.94em
+}
+.prefTabs button [data-icon]{width:19px;height:19px;color:inherit}
+.prefTabs button:hover{background:#3f5d7b66;color:white}
+.prefTabs button[aria-selected=true]{color:#ffdb98;background:linear-gradient(#20344a,#33547b);border-bottom-color:#eec680}
+#settingsBody{min-width:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain;padding:7px 6px 6px;scrollbar-color:#a48a64 #0a182666}
+#settingsBody:focus-visible{outline:1px solid #dfc593;outline-offset:-2px}
+#settingsBody :is(select,input[type=search]),.languages select{
+  background:#0b1a2a;border:1px solid #8899a9;border-radius:5px;color:#fff3d6;
+  font:590 1em/1.2 var(--sans);min-height:38px;padding:5px 10px;min-width:0
+}
+#settingsBody select{cursor:pointer}
+#settingsBody select:disabled{color:#c6d2df;opacity:1;cursor:default}
+#settingsBody .languages{font:inherit;border-bottom:1px solid #8496a53b;padding:10px 0}
+#settingsBody .languages label span:not(.localeFlag){color:var(--cream)}
+#settingsBody .languages select{flex-basis:54%}
+.settingRow{
+  display:flex;align-items:center;width:100%;justify-content:space-between;gap:12px;
+  min-height:64px;padding:10px 0;border-bottom:1px solid #8ca6c435;text-align:left
+}
+[data-options=game] .settingRow{min-height:66px}
+.settingRow>span{min-width:0}
+.settingRow small,.keyLine small{display:block;font-size:.86em;font-weight:500;margin-top:3px;color:#c3d1e2}
+.settingRow>select{flex:0 0 41%;width:41%}
+.settingRow.switch{padding-inline:1px}
+.settingRow.switch i{width:45px;height:23px;border-radius:20px;display:flex;align-items:center;flex:none;background:#0d1a2b;border:1px solid #889eb2;padding:3px}
+.settingRow.switch [data-icon]{height:15px;width:15px;color:#172a3e;border-radius:50%;background:#a5b5c5;padding:2px}
+.settingRow.switch [data-icon] svg{visibility:hidden}
+.settingRow.switch[aria-pressed=true] i{background:#386094;border-color:#e3c37f;justify-content:flex-end}
+.settingRow.switch[aria-pressed=true] [data-icon]{background:#ffe2a1}
+.settingRow.switch[aria-pressed=true] svg{visibility:visible}
+.settingNote{font-size:.94em;color:#cfdae7;display:flex;align-items:center;gap:10px;margin:15px 0 5px;font-weight:520}
+.settingNote [data-icon]{width:17px;height:17px}
+.settingPair{gap:24px}
+.valueRow{display:grid;grid-template-columns:24% minmax(36px,1fr) 3.95em;gap:12px;min-height:55px}
+.valueRow output{color:var(--gold);text-align:right;font-variant-numeric:tabular-nums;font-size:.96em}
+.valueRow input{width:100%;min-width:0;height:28px;touch-action:pan-y;accent-color:#f1cb80;cursor:pointer;margin:0}
+.channel{display:flex;align-items:center;gap:10px;padding:7px 3px;text-align:left;border-radius:5px}
+.channel[aria-pressed=false]{color:#bccad7}
+.channel[aria-pressed=false] [data-icon]{color:#ebaf9a}
+.soundToggles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#soundMore{font-size:.94em}
+#soundMore summary{cursor:pointer;padding:10px 2px;color:var(--gold);width:max-content}
+#soundMore .settingRow{padding:4px 0;min-height:44px;border:none}
+#soundMore select{flex-basis:64%;min-height:32px}
+#mutedHint{margin:5px 0;color:#f8bc92}
+#printSample{
+  display:flex;gap:14px;align-items:center;background:#071727a6;border:1px solid #ba9c6d80;border-radius:6px;
+  padding:8px 14px;margin:10px 0 12px;font:630 calc(17px * var(--reading,1))/1.2 var(--sans)
+}
+#printSample img{height:46px;width:43px}
+#printSample kbd{margin-left:auto;padding:0 8px;background:#1a2e45;border:1px solid #a5895f;border-radius:4px}
+.graphLinks{gap:8px}
+.graphLinks .btn{font-size:.95em;min-height:38px;padding:6px}
+.settingsFoot{border-top:1px solid #b89a6a66;justify-content:space-between;padding-top:10px}
+.settingsFoot .btn{font-size:.94em;min-height:38px;padding:8px 14px}
+#settingReset{font-size:.9em;display:flex;gap:9px;text-align:left;align-items:center;color:#d4e0ec;min-height:38px;padding:5px}
+#settingReset [data-icon]{width:17px;height:17px;color:currentColor}
+#dialog [data-menu-battle]:not([hidden]){
+  position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);z-index:5;
+  display:flex;justify-content:center;align-items:center;min-width:320px;width:max-content;max-width:min(90vw,660px);
+  padding:9px 13px;font:670 16px/1.2 var(--sans);gap:8px;border-radius:5px;color:#ffe7cb;
+  border:1px solid #eb946a;background:linear-gradient(#7e3529,#512220);box-shadow:0 2px 9px #0f1117ba
+}
+#dialog.royalMenu [data-menu-battle]:not([hidden]){bottom:calc(100% + 45px)}
+#dialog.preferences:has([data-menu-battle]:not([hidden])){max-height:calc(100dvh - 108px)}
+#dialog.panel:not(.royalMenu,.preferences) [data-menu-battle]:not([hidden]){
+  position:sticky;bottom:0;transform:none;left:0;min-width:0;width:100%;margin-top:12px
+}
+#keyEditor{min-width:0}
+#keyEditor .keyBar{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;align-items:end;gap:12px}
+#keyEditor .keyBar .btn{font-size:.91em;min-height:38px;padding:7px}
+#keyEditor .keyBar .pref{font-size:.88em;gap:3px}
+#keyEditor .keySearch{display:flex;align-items:center;position:relative;min-width:0}
+#keyQuery{width:100%;border-radius:4px;background:#0e1f33;border:1px solid #85734f;padding:8px 6px 8px 32px!important;min-width:0}
+.keySearch [data-icon]{position:absolute;left:8px;width:17px;height:17px}
+#keyEditor .keyCells{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+#keyEditor .keyLine{display:flex;background:#102034;border:1px solid #3d5269;border-radius:6px;align-items:center;gap:2px;min-width:0}
+#keyEditor .keyLine label{flex:1;min-width:0;background:none}
+#keyEditor .keyLine label>span{overflow-wrap:anywhere}
+#keyEditor .keyLine select{flex:none;font-size:15px;width:76px;min-height:30px;padding:3px 4px}
+.keyLine [data-original]{width:28px;height:32px;margin-right:4px;flex:none}
+.keyLine [data-original]:disabled{opacity:.28}
+.keyLine [data-icon]{width:17px;height:17px}
+#keyMessage{font-size:.9em;padding-block:7px}
+#settingsBody[data-options=keys]{overflow:hidden}
+#settingsBody #keyEditor{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100%}
+#settingsBody .keyCells{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;align-content:start;padding:4px}
+#settingsBody .keyLine label{font-size:.95em}
+
+/* Local readability preferences apply to decision text and the actual HUD.
+   Do not scale the game canvas or change pointer coordinates. */
+:root.highContrast{--cream:white;--soft:#f1f4fe;--gold:#ffe18d;--grain:none}
+.highContrast #game :is(.panel,.metal,.tooltip,.toast){background:#061121;color:white;border-color:#dcbf7d}
+.highContrast #game .btn{border-color:#ffdf96;background:#122944;color:#fff}
+.highContrast #game .btn:is(.primary,.selected,:hover){background:#225897;color:#fff}
+.highContrast #game :is(.settingRow small,.tiny,.keyLine small,.settingNote,.menuMatch,#settingsBody .languages label>span,.settingRow,.orderNote){
+  color:white
+}
+.highContrast #game :is(select,input){border-color:#fff1c0;background-color:#050c13;color:white}
+.highContrast #game button:focus-visible{outline:3px solid #fff9a9}
+.reduceEffects #game :is(button,.toast,#dialog,#notices,#stocks,#battleAlert,#objective,#vignette,.action,.health,.orderPanel) *,
+.reduceEffects #game :is(button,.toast,#dialog,#notices,#stocks,#battleAlert,#objective,#vignette,.action,.health,.orderPanel){
+  animation:none!important;transition:none!important;scroll-behavior:auto!important
+}
+#dialog:not(.titleScene,.matchScreen,.preferences,.roomSetup) :is(p,.tiny),
+#game :is(.toast,#notices,.adviceToast){font-size:calc(16px * var(--reading,1))}
+#game #battleAlert :is(strong,small){font-size:calc(15px * var(--reading,1))}
+#game #tooltip{font-size:calc(16px * var(--reading,1))}
+@media(max-height:655px){
+  #dialog.preferences{padding:12px 25px}
+  #dialog .frontCard{padding-block:16px}
+  .titleSign{margin-bottom:12px}
+  .frontCard .titleSign img{height:65px}
+  #dialog .titleSign h1{font-size:28px;margin:3px}
+  .frontCard .menuStack{gap:7px}
+  .frontCard .menuStack>.btn{min-height:40px;font-size:1em}
+  .prefTabs button{min-height:40px}
+  #settingsBody .settingRow{padding-block:6px;min-height:47px}
+  .settingsFoot{padding-top:6px}
+  .settingsHead{padding-bottom:3px}
+  #printSample{padding-block:6px}
+}
+@media(max-height:560px){
+  #dialog.royalMenu{padding:15px 24px;max-height:95dvh;overflow:auto}
+  #dialog.royalMenu .menuCrest{display:none}
+  #dialog.royalMenu .menuStack .btn{min-height:35px;padding-block:6px}
+  #dialog.royalMenu [data-menu-battle]:not([hidden]){position:sticky;bottom:0;transform:none;left:0;min-width:0;width:100%}
+  #dialog .frontCard .titleSign img{height:50px}
+  #dialog .frontCard{padding-block:14px}
+  #settingsBody[data-options=keys]{overflow:auto}
+  #settingsBody #keyEditor{height:auto}
+  #settingsBody .keyCells{overflow:visible}
+}
+@media(max-width:780px){
+  #dialog.titleScene{justify-content:center;padding:12px 12px 65px}
+  .titleScene .vistaButtons{left:12px;bottom:10px}
+  .titleScene .frontCard{width:min(94vw,438px)}
+  #dialog.preferences{padding:14px 20px}
+  .menuStack .btn{font-size:min(17px,1em)}
+  .menuStack .menuPair .btn{gap:5px;font-size:15px}
+  #dialog .settingsHead .menuState{font-size:13px}
+  .prefTabs button{font-size:.89em}
+  #keyEditor .keyBar{grid-template-columns:1fr 1fr}
+  #keyEditor .keySearch{grid-column:1/-1}
+  #keyEditor .keyCells{grid-template-columns:1fr}
+  #dialog .royalMenu{padding-inline:24px}
+  .settingPair{gap:8px}
+  .settingRow>select{flex-basis:46%}
+}
+@media(max-width:550px){
+  #dialog.royalMenu{padding-inline:21px}
+  #dialog.royalMenu h1{margin-inline:24px}
+  #dialog.preferences{padding:12px 14px;height:min(94dvh,640px);font-size:calc(15px * var(--reading,1))}
+  #dialog .settingsHead h1{font-size:19px}
+  .settingsHead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px}
+  #dialog .settingsHead .close{grid-area:1/3}
+  .settingsHead .menuState{grid-column:1/-1;margin:0 0 4px}
+  .prefTabs button{flex-direction:column;font-size:14px;line-height:1.1;gap:5px;min-height:62px}
+  .prefTabs button [data-icon]{width:17px;height:17px}
+  #dialog .titleSign h1{font-size:clamp(20px,6.2vw,29px)}
+  #dialog .frontCard{padding-inline:20px}
+  .menuPair .btn [data-icon]{display:none}
+  .valueRow{grid-template-columns:minmax(92px,32%) minmax(34px,1fr) 3.3em;gap:5px}
+  .channel{gap:5px}
+  .channel [data-icon]{width:16px;height:16px}
+  .settingRow:not(.switch,.valueRow){display:grid;gap:6px;grid-template-columns:1fr}
+  .settingRow>select{width:100%}
+  .settingPair,.soundToggles{grid-template-columns:1fr}
+  .settingRow.switch{gap:6px}
+  .settingPair .settingRow{min-height:45px}
+  .settingsFoot .btn{padding-inline:6px}
+  #dialog [data-menu-battle]:not([hidden]){font-size:14px;min-width:0;width:91vw}
+  #keyEditor .keyBar{gap:7px}
+  .settingsFoot{gap:5px}
+  #settingReset{font-size:.85em}
+}
+@media(max-width:370px){
+  .languages .localeFlag,.menuStack .btn [data-icon=next]{display:none}
+  #dialog .frontCard{padding-inline:14px}
+  #dialog .settingsHead h1{font-size:17px}
+  #dialog.royalMenu{padding-inline:16px}
+}
+
+#keyEditor .keyFamily{grid-column:1/-1;border:1px solid #586880;background:#14263c;border-radius:5px}
+.keyFamily summary{cursor:pointer;padding:10px 13px;color:var(--cream)}
+.keyFamily summary:hover{background-color:#234465}
+.keyFamily summary small{color:#c0d4eb;margin-left:10px}
+.keyFamily summary kbd{float:right;color:var(--gold)}
+.keyFamily .keyLine{margin:4px 8px}
+
+#goalSet{
+  position:absolute;display:flex;align-items:stretch;right:var(--pad);top:calc(var(--bar) + 75px);
+  max-width:min(350px,36vw);filter:drop-shadow(0 3px 6px #09131e70)
+}
+#goalSet:has(#objective[hidden]),.watching #goalSet{display:none}
+#goalSet #objective{position:relative;inset:auto;max-width:none;min-width:0;border-radius:5px 0 0 5px;box-shadow:none;overflow-wrap:anywhere}
+#matchRules{
+  display:grid;place-items:center;width:35px;flex:none;color:#edc881;border:1px solid #bc9656;border-left:0;
+  border-radius:0 5px 5px 0;background:linear-gradient(#243143f7,#101929f2)
+}
+#matchRules [data-icon]{width:19px;height:19px}
+#matchRules:hover{background:#384f6e;color:#ffefca}
+.ruleReport h2{white-space:pre-line}
+.ruleReport .relicLine{color:#ffdb9e}
+#dialog .showRules{align-self:start;font-size:16px;padding:7px 13px}
+@media(max-width:900px){#goalSet{top:calc(var(--bar) + 60px);max-width:38vw}#matchRules{width:28px}}
+@media(max-width:760px) and (min-height:521px){#goalSet{top:calc(var(--bar) + 104px);max-width:36vw}}
+@media(max-height:520px){#goalSet{top:calc(var(--bar) + 48px);max-width:31vw}}
+
+@media(max-height:505px) and (min-width:600px){
+  #dialog.titleScene{justify-content:flex-end;padding:8px 5vw 8px 12px}
+  #dialog .frontCard{padding:10px 20px}
+  #dialog .frontCard .titleSign{display:grid;grid-template-columns:auto 1fr;align-items:center;justify-content:center;margin-bottom:8px}
+  #dialog .frontCard .titleSign img{grid-row:span 2;height:45px}
+  #dialog .frontCard .titleSign h1{font-size:clamp(20px,3.8vw,29px);margin:0}
+  #dialog .frontCard .menuStack{gap:5px;font-size:16px}
+  #dialog .frontCard .menuStack .btn{min-height:34px;padding-block:5px}
+  #dialog .frontCard .languages{margin-top:8px;padding-top:7px}
+  #dialog .frontCard .languages select{height:33px;min-height:33px}
+}
+@media(max-width:420px){
+  #dialog.titleScene{max-width:100vw;min-width:0}
+}
+.fontNotices{margin:1em 0;color:var(--gold,#efcf90);font-size:14px;text-align:left}
+.fontNotices summary{cursor:pointer;padding:.65em 0}
+.fontNotices a{color:inherit}
+.fontNotices pre{font:14px/1.55 system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;
+  padding:1em;color:#eee7d7;background:#101c2b;max-height:35vh;overflow:auto;user-select:text}

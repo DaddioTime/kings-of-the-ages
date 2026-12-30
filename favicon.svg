@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Kings of the Ages · Der goldene Löwe</title>
+  <style>
+    #small {display:none}
+    @media (max-width:23px) {#full {display:none} #small {display:inline}}
+  </style>
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2=".64" y2="1">
+      <stop stop-color="#fff3b1"/><stop offset=".4" stop-color="#eab13f"/>
+      <stop offset=".74" stop-color="#ffda77"/><stop offset="1" stop-color="#b66a1a"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#195bad"/><stop offset=".64" stop-color="#0d3574"/><stop offset="1" stop-color="#071630"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2=".13" y2="1">
+      <stop stop-color="#fffad7"/><stop offset=".42" stop-color="#ffdf79"/><stop offset="1" stop-color="#f19d16"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#rim)" stroke="#23180f" stroke-width="1.65" stroke-linejoin="round"
+    d="M32 1Q19 6 2 5v13Q2 48 32 63 62 48 62 18V5Q45 6 32 1Z"/>
+  <path fill="url(#field)" d="M32 5Q20 10 6 9v10q0 25 26 39 26-14 26-39V9Q44 10 32 5Z"/>
+  <path fill="#020e2d" fill-opacity=".32" d="M32 5Q44 10 58 9v10q0 25-26 39Z"/>
+  <g id="small">
+    <path fill="#ffda58" d="M12 12 22 16Q32 8 42 16L52 12 49 24 53 35 45 33 44 41 39 39 32 52 25 39 20 41 19 33 11 35 15 24Z"/>
+    <path fill="#071d47" d="M17 23 28 24 28 29 21 28ZM47 23 36 24 36 29 43 28ZM26 32H38L32 39Z"/>
+  </g>
+  <g id="full" stroke-linejoin="round">
+    <path fill="url(#gold)" stroke="#451e04" stroke-width="1" d="M11 14Q16 12 22 15L26 11 32 9 40 12 42 15Q48 12 53 14L50 24 54 32 49 31 49 39 43 37 42 44 38 42 32 53 26 42 22 44 21 37 15 39 15 31 10 32 14 24Z"/>
+    <path fill="#b96811" d="m14 16 7 1-5 5Zm36 0-7 1 5 5ZM17 25l5-5-3 8-4 1Zm30 0-5-5 3 8 4 1ZM21 32l6 6-4 1Zm22 0-6 6 4 1Z"/>
+    <path fill="#fff2a9" d="M23 18 32 12 41 18 36 21 32 30 28 21Z"/>
+    <path fill="#071c3c" d="M18 22 29 25 28 31 26 28 22 28ZM46 22 35 25 36 31 38 28 42 28Z"/>
+    <path fill="#fff0ae" d="M32 29 41 32 38 38 32 36 26 38 23 32Z"/>
+    <path fill="#1b1a29" d="m27 32 5-1 5 1-4 4v1l5 1-6 4-6-4 5-1v-1Z"/>
+    <path fill="#ffe89a" d="m28 42 4 2 4-2-4 7Z"/>
+  </g>
+</svg>

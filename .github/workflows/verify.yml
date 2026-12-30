@@ -1,0 +1,38 @@
+name: Game checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - name: Check game rules and saved matches
+        run: node --test --test-concurrency=4 tests/*.test.cjs
+      - name: Build both editions and start a two-player room
+        run: python3 tools/release.py "$RUNNER_TEMP/game"
+      - name: Verify release checksums
+        run: |
+          cd "$RUNNER_TEMP/game"
+          sha256sum --check SHA256SUMS
+      - name: Install the browser in a temporary directory
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+      - name: Test the offline game in Chromium
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/browser/node_modules"
+          node tests/menus-browser.cjs chromium "$RUNNER_TEMP"/game/Kings-of-the-Ages-v*.html

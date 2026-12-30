@@ -1,0 +1,68 @@
+'use strict'
+const assert=require('node:assert/strict'),test=require('node:test')
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path')
+const K=require('../tools/runtime.cjs'),{roomStore}=require('../tools/room-store.cjs')
+function setup(t){
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'kf-store-'))
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+  let now=0
+  const open=()=>roomStore(dir,'',true,()=>now)
+  const g=new K.Game({humans:[0,2],mode:'teams',map:'river',seed:11,procedural:true,size:'small',fog:true})
+  new K.Recorder(g)
+  g.begin()
+  return {dir,open,g,advance(ms){now+=ms;g.step()}}
+}
+test('Automatic paired checkpoints rotate, load after restart and recover from a torn last file',t=>{
+  const {dir,open,g,advance}=setup(t),save=open()
+  const store=()=>save.checkpoint(g,K.normalSpeed,false)
+  assert.equal(save.offer().info,undefined)
+  advance(50);store()
+  assert.equal(save.status(g).failed,false)
+  assert.equal(save.offer().info.tick,1)
+  advance(14000);store()
+  assert.equal(open().offer().info.tick,1)
+  advance(36000);store()
+  const restored=K.readRoom(open().load())
+  assert.equal(restored.game.tick,3)
+  assert.deepEqual(restored.places,[0,2])
+  assert.equal(restored.game.seed,g.seed)
+  assert.equal(restored.game.recorder.export(restored.game,true).end,g.tick)
+  const files=fs.readdirSync(dir)
+  assert.equal(files.length,2)
+  for(const file of files){
+    const f=path.join(dir,file),raw=fs.readFileSync(f,'utf8')
+    assert.equal(fs.statSync(f).mode&0o777,0o600)
+    assert.doesNotMatch(raw,/"(?:invite|token|mapSignal|chat|hostKey|ticket)":/)
+    if(JSON.parse(raw).archive.state.tick===3)fs.writeFileSync(f,'{"serial":')
+  }
+  const fallback=open()
+  assert.equal(fallback.offer().failed,true)
+  assert.equal(K.readRoom(fallback.load()).game.tick,1)
+  fallback.checkpoint(g,K.normalSpeed,true,true)
+  assert.equal(open().offer().info.tick,3)
+  g.result={winner:0}
+  fallback.checkpoint(g,K.normalSpeed,true,true)
+  assert.equal(open().offer().info,null)
+  assert.equal(open().load(),undefined)
+})
+test('A failed checkpoint keeps the prior copy. No file can be served from the web root.',t=>{
+  const {dir,open,g,advance}=setup(t),save=open()
+  assert.throws(()=>roomStore(dir,dir,true))
+  assert.equal(roomStore('',dir,true),null)
+  save.checkpoint(g,K.normalSpeed,true,true)
+  advance(100000)
+  g.units[0].order={x:NaN,y:0}
+  save.checkpoint(g,K.normalSpeed,false,true)
+  assert.equal(save.status(g).failed,true)
+  assert.equal(open().offer().info.tick,0)
+})
+test('Shared campaign checkpoints keep both seats and no made-up second realm',t=>{
+  const {open}=setup(t)
+  const g=K.startChapter(0)
+  new K.Recorder(g);g.begin();g.step()
+  open().checkpoint(g,K.normalSpeed,false,true)
+  const archive=open().load()
+  assert.equal(archive.coop,true)
+  assert.deepEqual(archive.places,[0,1])
+  assert.equal(K.readRoom(archive).game.mission.chapter,0)
+})
