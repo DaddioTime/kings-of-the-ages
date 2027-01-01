@@ -2,7 +2,7 @@
 
 **A free medieval real-time strategy game for desktop browsers.** Start with three villagers, a scout and a handful of sheep. Build a town, choose how to advance through five ages and decide when to open the gates.
 
-**[Play in Browser](https://kota.mindhatch.io/)** · **[Download](https://github.com/DaddioTime/kings-of-the-ages/releases/download/v1.1/Kings-of-the-Ages-v1.1.zip)** · **[Watch Trailer](https://github.com/DaddioTime/kings-of-the-ages/releases/download/v1.1/Kings-of-the-Ages-Trailer.mp4)**
+**[Play in Browser](https://kota.mindhatch.io/)** · **[Download](https://github.com/DaddioTime/kings-of-the-ages/releases/download/v1.1/Kings-of-the-Ages-v1.1.zip)** · **[Watch Trailer on YouTube](https://youtu.be/YjniWQgNiJY)**
 
 [![The title screen of Kings of the Ages with a river flowing under a stone bridge and the main menu on the right](docs/title.png)](https://kota.mindhatch.io/)
 
