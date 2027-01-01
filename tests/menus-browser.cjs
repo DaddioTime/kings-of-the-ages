@@ -32,6 +32,7 @@ async function check(){
     }
     await p.goto(pathToFileURL(path.resolve(file)).href)
     await p.waitForSelector('.frontCard')
+    assert.equal(await p.locator('.showcaseLinks,iframe').count(),0)
     assert.equal(await p.locator('.frontCard [data-language]').count(),1)
     await click('network')
     const hosting=await p.innerText('#dialog')

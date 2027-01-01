@@ -302,6 +302,7 @@
       this.refresh()
     }
     execute(id,multi=false){
+      if(this.opening&&K.showcase?.command(this,id))return
       if(id==='network'&&K.web?.hasRoom&&this.opening){location.assign('raum/');return}
       if(K.web?.loading&&this.opening&&!/^(new$|map-|mode-|level-|ageLimit$|fog$|network$|enterRoom$|enterWithCode$|resume$|moreModes$|settings$|full$|scheme$|resetKeys$|sound$|music$|voices$|reports$|ambience$)/.test(id)){
         K.web.wait(()=>this.execute(id,multi));return
@@ -1492,6 +1493,9 @@
           return
         }
         if(key==='escape'){e.preventDefault();if(!e.repeat)this.execute('resume');return}
+        if(a.page==='screenshots'&&!ctrl&&!e.altKey&&(key==='arrowleft'||key==='arrowright')){
+          e.preventDefault();this.execute(key==='arrowleft'?'prevShot':'nextShot');return
+        }
         if(key==='enter'&&a.page==='new'&&e.target===$('dialog')&&!e.repeat){e.preventDefault();this.execute('start')}
         const hub=a.page==='eras'?this.game.upgradeHall(this.game.me,this.first()):null
         if(hub&&!ctrl&&a.preview===a.t.age+1&&!hub.queue.some(q=>q.type==='age')){

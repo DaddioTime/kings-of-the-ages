@@ -3,13 +3,13 @@
 // directory listings, cache persistence for the lobby or reads from the repo.
 const fs=require('node:fs'),path=require('node:path')
 const mime={js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',bin:'application/octet-stream',
-  png:'image/png',svg:'image/svg+xml',mp4:'video/mp4',mp3:'audio/mpeg',html:'text/html; charset=utf-8',ico:'image/x-icon'}
+  png:'image/png',jpg:'image/jpeg',svg:'image/svg+xml',mp4:'video/mp4',mp3:'audio/mpeg',html:'text/html; charset=utf-8',ico:'image/x-icon'}
 function webFiles(root){
   const base=fs.realpathSync(root)
   if(!fs.statSync(path.join(base,'index.html')).isFile())throw Error('Webfassung fehlt.')
   return (req,res)=>{
     const page=req.url==='/'||req.url==='/index.html',icon=req.url==='/favicon.ico'
-    if(!page&&!icon&&!/^\/(?:static\/[a-f0-9]{24}\.(?:bin|js|css|png|svg|ico|mp4)|audio\/[a-f0-9]{24}\.mp3)$/.test(req.url))return false
+    if(!page&&!icon&&!/^\/(?:static\/[a-f0-9]{24}\.(?:bin|js|css|png|jpg|svg|ico|mp4)|audio\/[a-f0-9]{24}\.mp3)$/.test(req.url))return false
     const name=page?'index.html':req.url.slice(1),ext=path.extname(name).slice(1)
     let file=path.join(base,name)
     const valid=p=>{try{return fs.realpathSync(p)===p&&fs.statSync(p).isFile()}catch{return false}}

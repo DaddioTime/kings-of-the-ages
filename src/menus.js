@@ -30,6 +30,7 @@
       action('new',t('Neue Partie'),'rallyFlag',prior?'':'primary')+action('network',t('Mehrspieler'),'people')+
       action('book-lessons',t('Spielen lernen'),'book')+
       split(action('moreModes',t('Weitere Modi'),'more'),action('settings',t('Einstellungen'),'settings'))+
+      (K.showcase?.controls()||'')+
       '</nav>'+K.language.controls()+'</div>'+K.dawn.controls()
   }
   function openStart(app){

@@ -10,7 +10,7 @@ if(fs.existsSync(dir)&&fs.readdirSync(dir).length)throw Error('Bitte ein neues o
 for(const folder of ['static','audio'])fs.mkdirSync(path.join(dir,folder),{recursive:true})
 const digest=data=>createHash('sha256').update(data).digest('hex').slice(0,24)
 const paired=process.argv[3]==='--pair'
-const sizes={start:0,compressed:0,sprites:0,audio:0,scenery:0}
+const sizes={start:0,compressed:0,sprites:0,audio:0,scenery:0,screenshots:0}
 const files=new Set()
 function write(name,content,kind='start'){
   if(files.has(name))return name
@@ -57,7 +57,11 @@ for(const [key,url] of Object.entries(images)){
   }
 }
 flush()
-const graphics='Object.assign(globalThis.KF,'+JSON.stringify({...metadata,art:boot,webSheets:sheets})+')'
+// The public gallery reuses the README images. Only ship their URLs in the
+// initial script. The room and standalone game have no external player.
+const webShots=paired?undefined:Object.fromEntries(['founding','harvest','fleet','gatewatch','attack'].map(name=>
+  [name,asset('screenshots','jpg',fs.readFileSync(path.join(root,'docs',name+'.jpg')))]))
+const graphics='Object.assign(globalThis.KF,'+JSON.stringify({...metadata,art:boot,webSheets:sheets,webShots})+')'
 const sounds=new Set(scripts.filter(s=>s==='voices'||s==='dialects'||s==='partitur'||s.startsWith('voices-')))
 function mp3(data){
   const bytes=Buffer.from(data,'base64')
@@ -86,14 +90,17 @@ const program=[rules]
 for(const name of scripts){
   if(simulation.includes(name))continue
   if(art.includes(name)){
-    if(name===art[0])program.push(graphics,read('src/web.js'))
+    if(name===art[0]){
+      program.push(graphics,read('src/web.js'))
+      if(!paired)program.push(read('src/showcase.js'))
+    }
   }else if(name==='dawn-media')program.push('globalThis.KF.dawnMedia='+JSON.stringify(vista))
   else if(sounds.has(name)){
     if(name==='voices')program.push('Object.assign(globalThis.KF,'+JSON.stringify(sound)+')')
   }else program.push(read('src/'+name+'.js'))
 }
 const js=program.join('\n;\n')
-const script=asset('start','js',js),style=asset('start','css',css)
+const script=asset('start','js',js),style=asset('start','css',paired?css:css+'\n'+read('src/showcase.css'))
 // A real versioned URL for browser tabs, bookmarks and pinned shortcuts.
 // Keep the relative prefix so the same build can live under /kronenfurt/.
 const ico=asset('sprites','ico',fs.readFileSync(path.join(root,'favicon.ico')))

@@ -231,6 +231,9 @@
         wide=true;content=K.steward.render(app,page)
       }else if(page==='welcome'){
         content=K.menus.welcome(this)
+      }else if(app.opening&&K.showcase&&(page==='trailer'||page==='screenshots')){
+        title=page==='trailer'?K.t('Gameplay-Trailer'):K.t('Screenshots')
+        content=K.showcase.view(page)
       }else if(page==='moreModes'){
         title=K.t('Weitere Modi');content=K.menus.modes()
       }else if(menu){
